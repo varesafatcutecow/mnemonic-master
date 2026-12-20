@@ -10,14 +10,14 @@
 
 <br>
 
-**用中文谐音 + 具象画面 + 自定义拆分记英语单词，再用 SM-2 间隔重复帮你别忘了。支持八国语言。**
+**用中文谐音 + 具象画面 + 自定义拆分记英语单词，再用 SM-2 间隔重复帮你别忘了。**
 
 <br>
 
 把乔伯伯式的“一秒钟记个单词”拆词思路和间隔重复调度整合成一个 Agent Skill。<br>
 不是只讲段子，是生成助记 + 安排复习 + 连续忘词就提醒你重做。
 
-[看效果](#效果示例) · [在哪里可以用](#在哪里可以用) · [安装](#安装) · [八国语言版本](#八国语言版本) · [它整合了什么](#它整合了什么) · [诚实边界](#诚实边界)
+[看效果](#效果示例) · [在哪里可以用](#在哪里可以用) · [安装](#安装) · [它整合了什么](#它整合了什么) · [诚实边界](#诚实边界)
 
 </div>
 
@@ -114,29 +114,12 @@ npx skills add https://github.com/varesafatcutecow/mnemonic-master --skill mnemo
 ```bash
 python3 scripts/review.py add --word revolution --meaning "n. 革命；巨变" --ipa "/ˌrevəˈluːʃn/" --mnemonic "..."
 python3 scripts/review.py due
-python3 scripts/review.py grade --id revolution --result known   # known / fuzzy / unknown、认识 / 模糊 / 不认识，或八国语言对应词
+python3 scripts/review.py grade --id revolution --result known   # known / fuzzy / unknown 或 认识 / 模糊 / 不认识
 python3 scripts/review.py update --id revolution --mnemonic "..."
 python3 scripts/review.py stats
 ```
 
 词库默认写到当前目录的 `助记词库.json`，可用 `--library <路径>` 指定；已加入 `.gitignore`。
-
----
-
-## 八国语言版本
-
-| 语言 | 参考文件 | 触发示例 |
-|---|---|---|
-| 中文 | `references/langs/zh.md` | 背单词 revolution |
-| English | `references/langs/en.md` | memorize "candid" |
-| 日本語 | `references/langs/ja.md` | 「ambition」を覚えたい |
-| 한국어 | `references/langs/ko.md` | "ambition" 외우기 |
-| Français | `references/langs/fr.md` | mémoriser « chair » |
-| Deutsch | `references/langs/de.md` | "garden" merken |
-| Español | `references/langs/es.md` | memorizar "carpet" |
-| Русский | `references/langs/ru.md` | выучить слово "pension" |
-
-每种语言的锚点来源、输出字段名和评分回复词都在对应文件里；用户语言不在表内时按 English 处理。评分脚本也接受这八种语言的回复词（比如 `覚えた / うろ覚え / 忘れた`、`기억남 / 가물가물 / 모름`、`je sais / flou / oublié`）。
 
 ---
 
@@ -162,8 +145,6 @@ mnenonic-master/
 ├── scripts/
 │   └── review.py             # SM-2 调度 + JSON 词库（Python 3 标准库）
 ├── references/
-│   ├── languages.md          # 八国语言路由表
-│   ├── langs/                # 八国语言规则与示例（zh/en/ja/ko/fr/de/es/ru）
 │   ├── method.md             # 助记方法：锚点、场景公式、质量评分、常见失败
 │   ├── algorithm.md          # SM-2 公式、评分映射、leech、FSRS/HLR 简介
 │   └── sources.md            # 论文与开源项目来源
@@ -176,7 +157,7 @@ mnenonic-master/
 ## 诚实边界
 
 **这个 Skill 能做的：**
-- 给英文单词生成“谐音 + 画面 + 拆分”的助记，支持八种语言回复
+- 给英文单词生成“谐音 + 画面 + 拆分”的助记
 - 按 SM-2 安排到期复习，记录认识 / 模糊 / 不认识
 - 连续忘词时提醒重做助记，而不是无限缩间隔
 

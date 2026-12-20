@@ -15,30 +15,6 @@ RESULT_Q = {
     "认识": 4,
     "模糊": 3,
     "不认识": 1,
-    # 日本語
-    "覚えた": 4,
-    "うろ覚え": 3,
-    "忘れた": 1,
-    # 한국어
-    "기억남": 4,
-    "가물가물": 3,
-    "모름": 1,
-    # Français
-    "je sais": 4,
-    "flou": 3,
-    "oublié": 1,
-    # Deutsch
-    "gewusst": 4,
-    "unsicher": 3,
-    "vergessen": 1,
-    # Español
-    "lo sé": 4,
-    "dudoso": 3,
-    "no lo sé": 1,
-    # Русский
-    "знаю": 4,
-    "сомневаюсь": 3,
-    "не знаю": 1,
 }
 
 
@@ -123,7 +99,7 @@ def cmd_grade(args, data, path):
         die(f"找不到词条：{args.id}")
     key = args.result.strip().lower()
     if key not in RESULT_Q:
-        die("--result 只能是 known/fuzzy/unknown、认识/模糊/不认识 或八国语言对应词")
+        die("--result 只能是 known/fuzzy/unknown（或 认识/模糊/不认识）")
     q = RESULT_Q[key]
     t = today()
     if q >= 3:
