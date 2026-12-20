@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+助记词库.json
+*.tmp
