@@ -2,6 +2,7 @@
 name: mnemonic-master
 description: |
   助记大 Skill：用中文谐音 + 具象画面 + 自定义拆分记英语单词，并用 SM-2 间隔重复安排复习。
+  支持八国语言回复：中文、English、日本語、한국어、Français、Deutsch、Español、Русский。
   触发词：「背单词」「记单词」「助记」「单词怎么记」「联想记忆」「复习」「重做助记」「统计」，或直接发来英语单词。
   能力：生成单词助记；按 认识/模糊/不认识 评分（SM-2）；连续 3 次不认识时提醒重做助记。
   局限：谐音只帮记拼写和词义，发音以音标/音频为准；不冒充词源；只实现 SM-2，无云同步。
@@ -12,6 +13,15 @@ description: |
 
 生成层用关键词助记法（声学链 + 影像链），调度层用 SM-2 间隔重复。它只负责“拼写 + 词义”的记忆钩子，不代替发音教学，也不冒充词源研究。
 
+## 多语言（8 种）
+
+先看用户用什么语言，就用什么语言回复。支持：中文 `zh`、English `en`、日本語 `ja`、한국어 `ko`、Français `fr`、Deutsch `de`、Español `es`、Русский `ru`。
+
+- 各语言的锚点来源、输出字段名和评分回复词见 `references/langs/<代码>.md`，路由表在 `references/languages.md`。
+- 锚点必须来自该语言使用者熟悉的发音/词汇（中文谐音、英文熟词、日文カタカナ/和语、韩文外来语/谐音等），**不要把中文谐音硬套给其他语言**。
+- 评分回复除 `known/fuzzy/unknown` 外，也接受各语言对应词（如 认识/模糊/不认识、覚えた/うろ覚え/忘れた、기억남/가물가물/모름 等）。
+- 用户语言不在 8 种内 → 用 English（en）规则和英文回复。
+
 ## 文件与命令
 
 - 词库：默认 `./助记词库.json`（当前工作目录）。用户指定目录时传 `--library <路径>`；不要写进技能目录。
@@ -20,23 +30,23 @@ description: |
 ```bash
 python3 scripts/review.py add --word revolution --meaning "n. 革命；巨变" --ipa "/ˌrevəˈluːʃn/" --mnemonic "..."
 python3 scripts/review.py due
-python3 scripts/review.py grade --id revolution --result known   # known / fuzzy / unknown 或 认识 / 模糊 / 不认识
+python3 scripts/review.py grade --id revolution --result known   # known / fuzzy / unknown、认识 / 模糊 / 不认识，或八国语言对应词
 python3 scripts/review.py update --id revolution --mnemonic "..."
 python3 scripts/review.py stats
 ```
 
 ## 模式判断
 
-- 直接发来英语单词，或说“背单词 / 记单词 / 助记 / 怎么记 / 联想记忆” → **学习模式**：生成助记并默认入库。
+- 直接发来英语单词，或说“背单词 / 记单词 / 助记 / 怎么记 / 联想记忆”（或英文 memorize、日文 覚えたい、韩文 외우기、法文 mémoriser、德文 merken、西文 memorizar、俄文 выучить） → **学习模式**：生成助记并默认入库。
 - 说“只测试 / 只要助记 / 别记录” → 只生成，不写入词库。
-- 说“复习” → 只做到期复习，不生成新词。
-- 回复“认识 / 模糊 / 不认识” → 给当前卡评分。
+- 说“复习”或对应语言（review / 復習 / 복습 / révision / Wiederholung / repaso / повторение） → 只做到期复习，不生成新词。
+- 回复“认识 / 模糊 / 不认识”（或该语言对应词） → 给当前卡评分。
 - 说“重做助记 / 换个脑洞” → 对该词执行 `update`（保留复习历史，清连续失败计数，到期日改为今天）。
 - 说“统计 / 进度” → 执行 `stats`。
 
 ## 学习模式：一个词怎么输出
 
-按下面结构输出（一次一个词）：
+中文输出模板（其他语言用 `references/langs/<代码>.md` 里的字段名）：
 
 ```
 **单词**：revolution /ˌrevəˈluːʃn/
@@ -65,7 +75,7 @@ python3 scripts/review.py stats
 
 ## 复习协议
 
-1. 用户说“复习”时运行 `due`。一次只展示一个词的**英文 + 音标**，隐藏词义、拆解和画面，提示用户先自己想，再回“认识 / 模糊 / 不认识”。
+1. 用户说“复习”时运行 `due`。一次只展示一个词的**英文 + 音标**，隐藏词义、拆解和画面，提示用户先自己想，再回“认识 / 模糊 / 不认识”（或该语言对应词）。
 2. 评分标准：
    - **认识**：约 5 秒内、无提示想起目标义（脚本按 q=4）
    - **模糊**：迟疑、只记得大概、靠助记才想起（脚本按 q=3）
@@ -87,4 +97,4 @@ python3 scripts/review.py stats
 - 词库是本机文件，不云同步。
 - 0.0.1-beta：只实现 SM-2，未实现 FSRS。
 
-细节见：`references/method.md`（方法与例子）、`references/algorithm.md`（SM-2 公式与调度说明）、`references/sources.md`（来源与许可）。
+细节见：`references/languages.md`（八国语言路由）、`references/method.md`（方法与例子）、`references/algorithm.md`（SM-2 公式与调度说明）、`references/sources.md`（来源与许可）。
